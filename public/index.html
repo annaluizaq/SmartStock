@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock | Gestão de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SmartStock</h1>
+    <p>Sistema de Gestão de Estoque</p>
+  </header>
+  <nav>
+    <button onclick="mostrarTela('dashboard')">Dashboard</button>
+    <button onclick="mostrarTela('produtos')">Produtos</button>
+    <button onclick="mostrarTela('movimentacoes')">Movimentações</button>
+    <button onclick="mostrarTela('relatorios')">Relatórios</button>
+  </nav>
+  <main>
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card"><h3>Total de produtos</h3><p id="totalProdutos">0</p></div>
+        <div class="card"><h3>Itens em estoque</h3><p id="totalEstoque">0</p></div>
+        <div class="card"><h3>Estoque baixo</h3><p id="estoqueBaixo">0</p></div>
+      </div>
+      <h3>Últimas movimentações</h3><div id="ultimasMovimentacoes"></div>
+    </section>
+    <section id="produtos" hidden>
+      <h2>Produtos</h2>
+      <button onclick="mostrarFormularioProduto()">+ Novo produto</button>
+      <div id="formProduto" hidden>
+        <h3>Cadastrar produto</h3>
+        <input id="nome" placeholder="Nome do produto">
+        <input id="categoria" placeholder="Categoria">
+        <input id="descricao" placeholder="Descrição">
+        <input id="quantidade" type="number" min="0" placeholder="Quantidade">
+        <input id="estoqueMinimo" type="number" min="0" placeholder="Estoque mínimo">
+        <input id="preco" type="number" min="0" step="0.01" placeholder="Preço">
+        <button onclick="salvarProduto()">Salvar</button>
+        <button class="secondary" onclick="fecharFormularioProduto()">Cancelar</button>
+      </div>
+      <input id="pesquisaProduto" placeholder="Pesquisar produto...">
+      <div id="listaProdutos"></div>
+    </section>
+    <section id="movimentacoes" hidden>
+      <h2>Movimentações de estoque</h2>
+      <select id="produtoMovimento"><option value="">Selecione um produto</option></select>
+      <select id="tipoMovimento"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+      <input id="quantidadeMovimento" type="number" min="1" placeholder="Quantidade">
+      <input id="observacaoMovimento" placeholder="Observação (opcional)">
+      <button onclick="registrarMovimentacao()">Registrar movimentação</button>
+      <h3>Histórico de movimentações</h3><div id="historicoMovimentacoes"></div>
+    </section>
+    <section id="relatorios" hidden>
+      <h2>Relatórios</h2><div id="relatorioEstoque"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

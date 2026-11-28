@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  description TEXT,
+  quantity INTEGER NOT NULL DEFAULT 0 CHECK (quantity >= 0),
+  minimum_stock INTEGER NOT NULL DEFAULT 0 CHECK (minimum_stock >= 0),
+  price NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (price >= 0),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS movements (
+  id SERIAL PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+  type VARCHAR(10) NOT NULL CHECK (type IN ('entrada', 'saida')),
+  quantity INTEGER NOT NULL CHECK (quantity > 0),
+  note TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
